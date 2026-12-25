@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="header_top">8dp</dimen>
+    <dimen name="header_bottom">10dp</dimen>
+    <dimen name="header_title_size">24sp</dimen>
+    <dimen name="intro_image_limit">150dp</dimen>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HW4</string>
+    <string name="guide">ПУТЕВОДИТЕЛЬ</string>
+    <string name="catalog_title">Места России</string>
+    <plurals name="place_count">
+        <item quantity="one">%d место</item>
+        <item quantity="few">%d места</item>
+        <item quantity="many">%d мест</item>
+        <item quantity="other">%d мест</item>
+    </plurals>
+    <string name="place_id">ID %1$02d</string>
+    <string name="sort_action">Изменить сортировку</string>
+    <string name="sort_title">Сортировка</string>
+    <string name="by_title">По алфавиту</string>
+    <string name="by_id">По ID</string>
+    <string name="by_date">Сначала новые</string>
+    <string name="by_date_full">По дате — сначала новые</string>
+    <string name="back">Назад</string>
+    <string name="next">Вперёд</string>
+    <string name="finish">Завершить</string>
+    <string name="progress">Шаг %1$d из %2$d</string>
+    <string name="intro_1_title">Откройте Россию</string>
+    <string name="intro_1_body">В подборке 20 мест для путешествий — от вершин Кавказа до берегов Байкала.</string>
+    <string name="intro_2_title">Листайте подборку</string>
+    <string name="intro_2_body">У каждого места есть свой номер, название и дата добавления в подборку.</string>
+    <string name="intro_3_title">Меняйте порядок</string>
+    <string name="intro_3_body">Нажмите зелёную кнопку внизу экрана, чтобы выбрать сортировку.</string>
+    <string name="intro_4_title">Найдите нужное место</string>
+    <string name="intro_4_body">Расположите места по алфавиту, по ID или по дате — от новых к старым.</string>
+    <string name="intro_5_title">Всё готово!</string>
+    <string name="intro_5_body">При следующем запуске сразу откроется список с выбранной сортировкой.</string>
+    <string name="art_peaks">Турист на фоне гор Кавказа</string>
+    <string name="art_lake">Лодка у берегов Байкала</string>
+    <string name="art_lighthouse">Маяк на морском побережье</string>
+    <string name="art_city">Петербург на закате</string>
+    <string name="art_aurora">Северное сияние над заснеженным лесом</string>
+</resources>

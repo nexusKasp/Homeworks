@@ -1,4 +1,3 @@
-
 package com.example.coroutinetask
 
 import android.app.Activity
@@ -9,6 +8,7 @@ import android.widget.EditText
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
+import java.util.concurrent.atomic.AtomicInteger
 
 class MainActivity : Activity() {
 
@@ -34,7 +34,6 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setContentView(R.layout.activity_main)
 
         countInput = findViewById(R.id.countInput)
@@ -49,51 +48,28 @@ class MainActivity : Activity() {
         progressLabel = findViewById(R.id.progressLabel)
         seekBar = findViewById(R.id.seekBar)
 
-        sequentialButton.setOnClickListener {
-            startSequential()
-        }
-
-        parallelButton.setOnClickListener {
-            startParallel()
-        }
-
-        cancelButton.setOnClickListener {
-            cancelWork()
-        }
-
-        overlayCancelButton.setOnClickListener {
-            cancelWork()
-        }
+        sequentialButton.setOnClickListener { startSequential() }
+        parallelButton.setOnClickListener { startParallel() }
+        cancelButton.setOnClickListener { cancelWork() }
+        overlayCancelButton.setOnClickListener { cancelWork() }
     }
 
     // Получение количества задач
-
     private fun getCount(): Int? {
-
         val count = countInput.text.toString().toIntOrNull()
 
         if (count == null || count !in 1..100) {
-
-            Toast.makeText(
-                this,
-                R.string.invalid_count,
-                Toast.LENGTH_SHORT
-            ).show()
-
+            Toast.makeText(this, R.string.invalid_count, Toast.LENGTH_SHORT).show()
             return null
         }
-
         return count
     }
 
     // Подготовка к запуску
-
     private fun startWork(count: Int): Int {
-
         val runId: Int
 
         synchronized(lock) {
-
             currentRunId++
             runId = currentRunId
 
@@ -121,43 +97,29 @@ class MainActivity : Activity() {
     }
 
     // Последовательный запуск
-
     private fun startSequential() {
-
         val count = getCount() ?: return
         val runId = startWork(count)
 
         val worker = Thread {
-
             try {
-
                 for (i in 0 until count) {
-
                     checkInterrupted()
 
                     runOnUiThread {
-
                         if (isCurrentRun(runId)) {
-                            statusText.text = getString(
-                                R.string.task_status,
-                                i + 1,
-                                count
-                            )
+                            statusText.text = getString(R.string.task_status, i + 1, count)
                         }
                     }
 
                     repository.doHardWork { value ->
-
                         checkInterrupted()
-
                         updateProgress(runId, i, value)
                     }
                 }
 
                 finishWork(runId, R.string.completed)
-
             } catch (_: InterruptedException) {
-
                 finishWork(runId, R.string.cancelled)
             }
         }
@@ -166,34 +128,24 @@ class MainActivity : Activity() {
     }
 
     // Параллельный запуск
-
     private fun startParallel() {
-
         val count = getCount() ?: return
         val runId = startWork(count)
 
-        val completedTasks = java.util.concurrent.atomic.AtomicInteger(0)
+        val completedTasks = AtomicInteger(0)
 
         val workerThreads = (0 until count).map { index ->
-
             Thread {
-
                 try {
-
                     repository.doHardWork { value ->
-
                         checkInterrupted()
-
                         updateProgress(runId, index, value)
                     }
-
                 } catch (_: InterruptedException) {
                     // Поток отменён
                 } finally {
-
-                    val completed = completedTasks.incrementAndGet()
-
-                    if (completed == count) {
+                    val done = completedTasks.incrementAndGet()
+                    if (done == count) {
                         finishWork(runId, R.string.completed)
                     }
                 }
@@ -201,7 +153,6 @@ class MainActivity : Activity() {
         }
 
         synchronized(lock) {
-
             if (currentRunId != runId || !running) {
                 workerThreads.forEach { it.interrupt() }
                 return
@@ -216,15 +167,11 @@ class MainActivity : Activity() {
     }
 
     // Регистрация и запуск потока
-
     private fun addAndStart(runId: Int, thread: Thread) {
-
         synchronized(lock) {
-
             if (currentRunId != runId || !running) {
                 return
             }
-
             threads.add(thread)
         }
 
@@ -232,35 +179,24 @@ class MainActivity : Activity() {
     }
 
     // Проверка отмены
-
     private fun checkInterrupted() {
-
         if (Thread.currentThread().isInterrupted) {
             throw InterruptedException()
         }
     }
 
     // Проверка актуальности операции
-
     private fun isCurrentRun(runId: Int): Boolean {
-
         synchronized(lock) {
             return currentRunId == runId && running
         }
     }
 
     // Обновление SeekBar
-
-    private fun updateProgress(
-        runId: Int,
-        index: Int,
-        value: Int
-    ) {
-
+    private fun updateProgress(runId: Int, index: Int, value: Int) {
         val average: Int
 
         synchronized(lock) {
-
             if (currentRunId != runId || !running) return
             if (index !in progressValues.indices) return
 
@@ -270,27 +206,17 @@ class MainActivity : Activity() {
         }
 
         runOnUiThread {
-
             if (isCurrentRun(runId)) {
-
                 seekBar.progress = average
-
-                progressLabel.text = getString(
-                    R.string.progress,
-                    average
-                )
+                progressLabel.text = getString(R.string.progress, average)
             }
         }
     }
 
     // Завершение операции
-
     private fun finishWork(runId: Int, messageId: Int) {
-
         runOnUiThread {
-
             val shouldFinish = synchronized(lock) {
-
                 if (currentRunId != runId || !running) {
                     false
                 } else {
@@ -314,13 +240,10 @@ class MainActivity : Activity() {
     }
 
     // Отмена всех потоков
-
     private fun cancelWork() {
-
         val oldThreads: List<Thread>
 
         synchronized(lock) {
-
             currentRunId++
             running = false
 
@@ -343,9 +266,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-
         cancelWork()
-
         super.onDestroy()
     }
 }

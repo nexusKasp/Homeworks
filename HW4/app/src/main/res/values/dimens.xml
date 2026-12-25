@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="side_margin">16dp</dimen>
+    <dimen name="header_top">60dp</dimen>
+    <dimen name="header_bottom">18dp</dimen>
+    <dimen name="header_title_size">32sp</dimen>
+    <dimen name="intro_image_limit">320dp</dimen>
+    <dimen name="sheet_margin">20dp</dimen>
+</resources>
