@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="forest">#09644F</color>
+    <color name="forest_dark">#083F35</color>
+    <color name="ink">#162B26</color>
+    <color name="secondary">#50665F</color>
+    <color name="white">#FFFFFF</color>
+    <color name="paper">#F1F5F2</color>
+    <color name="mint">#E3F3EB</color>
+    <color name="muted">#8B9C97</color>
+    <color name="line">#CFDAD5</color>
+    <color name="dot_active">#1DAB68</color>
+    <color name="nav_bar">#172A26</color>
+</resources>
